@@ -8,7 +8,7 @@ Home page for Dr. Reza Akef: physician, educator and speaker. This is a plain st
 |---|---|
 | `index.html` | The page markup and copy |
 | `css/site.css` | All styles |
-| `js/main.js` | Loader, 3D bust, scroll motion, inline video |
+| `js/main.js` | Loader, 3D cast, scroll motion, inline video |
 | `assets/img/` | Photos, cutouts and video poster frames |
 | `assets/video/` | The seven videos that play on the page |
 | `assets/model/` | The 3D head mesh and its surface detail map |
