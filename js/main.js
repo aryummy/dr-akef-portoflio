@@ -32,6 +32,8 @@ boot() {
   /* videos play in place: one at a time, with the browser's own controls once started */
   this.vids = Array.prototype.slice.call(root.querySelectorAll('.vid video'));
   this.on(root, 'click', function (e) {
+    var pb = e.target.closest ? e.target.closest('[data-panel]') : null;
+    if (pb) { self.view = parseInt(pb.getAttribute('data-panel'), 10); return; }
     var th = e.target.closest ? e.target.closest('.thumb') : null, box = th ? th.closest('.vid') : null;
     if (!box || box.classList.contains('playing')) return;
     var v = th.querySelector('video'); if (!v) return;
@@ -223,15 +225,14 @@ tick(now) {
     this.el('heroCopy').style.opacity = this.el('heroEvent').style.opacity = this.el('nameSmall').style.opacity = 1 - clamp(v.p * 3.2);
   }
 
-  /* practice: the row in focus picks the photo */
-  if (this.live && moved) {
-    var best = 0, bd = 1e9;
-    this.rows.forEach(function (r, i) { var rr = r.getBoundingClientRect(), d = Math.abs(rr.top + rr.height / 2 - vh / 2); if (d < bd) { bd = d; best = i; } });
-    this.view = best;
+  /* practice: three photo panels, the one in focus opens wide; scrolling sweeps through them */
+  if (this.live && moved && window.innerWidth > 820) {
+    var pr2 = this.el('panels').getBoundingClientRect();
+    if (seen(pr2)) { var mid = (pr2.top + pr2.height / 2) / vh; this.view = mid > 0.64 ? 0 : mid > 0.4 ? 1 : 2; }
   }
   if (this.view !== this.shown) {
     this.shown = this.view;
-    this.rows.forEach(function (r, i) { r.classList.toggle('on', i === self.view); });
+    this.rows.forEach(function (r, i) { r.classList.toggle('on', i === self.view); var b = r.querySelector('[data-panel]'); if (b) b.setAttribute('aria-expanded', i === self.view ? 'true' : 'false'); });
   }
   /* marquee */
   var mq = this.el('mq'), half = mq.scrollWidth / 2;
