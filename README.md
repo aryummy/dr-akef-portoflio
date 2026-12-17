@@ -35,7 +35,6 @@ The current site is on Cloudflare Pages. To deploy this one there, connect the r
 
 ## Still to fill in
 
-- **Enquiry contact.** The contact section shows `[ENQUIRY EMAIL OR WHATSAPP]`.
 - **LVL wording.** The LVL copy was written from the captions in Dr. Akef's three videos. He should confirm it, including that the letters stand for Ligaments, Volume, Lift.
 - **LVL textbooks.** Each layer is paired with one CBAM textbook (Facial Anatomy, Dermal Fillers, Thread Lift). The pairing is a guess and needs his confirmation.
 - **Congress date.** The page says Vancouver, May 15 and 16, 2027. The CBAM Congress site now lists Vancouver in June 2027.
